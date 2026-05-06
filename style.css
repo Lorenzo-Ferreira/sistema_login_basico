@@ -1,0 +1,226 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0f1117;
+  color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* =============================================
+   TIPOGRAFIA
+   ============================================= */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+center {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #2d3748;
+  margin: 0.75rem 0;
+}
+
+/* =============================================
+   CARD CONTAINER (form wrapper)
+   ============================================= */
+form {
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  padding: 2.25rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+/* =============================================
+   LABELS
+   ============================================= */
+form br {
+  display: none;
+}
+
+/* Envolvemos label + input como linha */
+form>*:not(h1):not(input[type="submit"]) {
+  display: block;
+}
+
+/* Texto simples antes dos inputs (ex: "Nome:", "Senha:") */
+form>input[type="text"],
+form>input[type="password"] {
+  width: 100%;
+}
+
+/* =============================================
+   INPUTS
+   ============================================= */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  background: #0f1117;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  padding: 0.65rem 0.9rem;
+  margin: 0.25rem 0 0.85rem 0;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: block;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+  color: #4a5568;
+}
+
+/* =============================================
+   BOTÃO SUBMIT
+   ============================================= */
+input[type="submit"] {
+  width: 100%;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.72rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.1s;
+}
+
+input[type="submit"]:hover {
+  background: #4f46e5;
+}
+
+input[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* =============================================
+   LINKS DE NAVEGAÇÃO
+   ============================================= */
+a {
+  color: #818cf8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+
+/* Bloco de links abaixo do form */
+body>a,
+body>br+a {
+  display: inline-block;
+  margin: 0.2rem 0.5rem;
+}
+
+/* Centralizar os links que ficam fora do form */
+body>a {
+  text-align: center;
+}
+
+/* =============================================
+   TELA PRINCIPAL (principal.php)
+   ============================================= */
+body>a[href="listar_usuario.php"] {
+  display: inline-block;
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 10px;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #818cf8;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+body>a[href="listar_usuario.php"]:hover {
+  background: #6366f1;
+  color: #fff;
+  border-color: #6366f1;
+  text-decoration: none;
+}
+
+/* =============================================
+   LISTA DE USUÁRIOS (listar_usuario.php)
+   ============================================= */
+.card-lista {
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Estilização dos itens da lista gerados pelo PHP */
+body>br {
+  display: none;
+}
+
+/* Texto gerado dinamicamente (Usuário: / Senha:) */
+body {
+  gap: 0.3rem;
+}
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
+@media (max-width: 500px) {
+  form {
+    padding: 1.75rem 1.5rem;
+  }
+
+  h1,
+  center {
+    font-size: 1.3rem;
+  }
+}
